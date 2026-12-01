@@ -17,9 +17,7 @@ def P0( Pa, ca, Ta, gamma, cpa, eta_T):
     """Calculates total pressure at a given inlet speed"""
     return Pa*(1 + (eta_T)*(ca**2)/(2*cpa*Ta))**(gamma/(gamma-1))
 
-# --- Angle Calculations ---
-
-
+# -- Angle Calculations --
 
 # - Beta -
 
@@ -52,6 +50,37 @@ def residuals_alpha(x, k):
         2*k["phi"] * (ta2 + ta3) - k["psi"],   #Equation 1: Stage loading coefficient
         1 + 0.5*k["phi"] * (ta3 - ta2) - k["R"] #Equation 2: Degree of Reaction
     ]
+
+# -- Velocity Triangle --
+def axial_velocity(u, alpha2, beta2):
+    """
+    This function calculates the axial velocity at the inlet of the turbine.
+    """
+    return u*phi #Axial Velocity equation
+
+
+def section_triangle(u, alpha, beta,):
+     """
+     This fucntion calcualtes the full velocity triangle given angles and axial velocity of the blades
+     """
+     return{
+     "Ca": u*phi,
+     "C" : Ca/np.cos(alpha),
+     "v" : Ca/np.sin(beta),
+     "Cw" : Ca * np.tan(beta),
+     "Vw" : Ca*np.tan(alpha),
+     }
+
+def vel_triangle(u, alpha1, alpha2, beta1, beta2):
+    """
+    This function calculates the velocity triangle given the angles and axial velocity of the blades
+    """
+    return {
+        "st1": section_triangle(Ca, alpha1, beta1),
+        "st2": section_triangle(Ca, alpha2, beta2),
+    }
+   
+
 
 # --- Design Calculations ---
 
